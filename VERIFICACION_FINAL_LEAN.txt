@@ -1,0 +1,63 @@
+========================================================================
+ACTA DE VERIFICACION FORMAL EN LEAN 4.36.0 + MATHLIB
+Teorema #786 de MILO — tres_dvd_a_en_153 (Seccion 8.43, Sistema 153)
+========================================================================
+
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-19 19:38:25
+Indice Maestro de MILO: #786 (Seccion 8.43)
+Fuente original: FORMAL_N3/Sistema153_8_43.lean (lineas 135--146)
+Paquete Lake: Teorema786Mod3Sistema153
+Toolchain: leanprover/lean4:v4.36.0
+Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+1. PARAMETROS DE COMPILACION SERIAL
+-----------------------------------
+- LEAN_NUM_THREADS = 1
+- Bandera de compilacion: lake env lean -j 1
+- Procesos lean remanentes al finalizar: LEAN_ACTIVOS: 0
+- Archivo 1 (extracto puro): Teorema786Mod3Sistema153.lean -> EXIT_CODE_1 = 0
+- Archivo 2 (verificado con motores): Teorema786Mod3Sistema153Verificado.lean -> EXIT_CODE_2 = 0
+- Errores: 0
+- Advertencias: 0
+- Ocurrencias de sorry: 0
+- Ocurrencias de sorryAx: 0
+- Ocurrencias de native_decide: 0
+
+2. AUDITORIA DE AXIOMAS (#print axioms)
+---------------------------------------
+Archivo 1 (Teorema786Mod3Sistema153.lean):
+- CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.tres_dvd_a_en_153
+  axioms: [propext, Classical.choice, Quot.sound]
+
+Archivo 2 (Teorema786Mod3Sistema153Verificado.lean):
+- CuadradosMagicos3x3.Teorema786.tres_dvd_a_en_153
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema786.refinamiento_sin_hg3_en_153
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema786.generalizacion_pitagorica_mod3
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema786.cascada_sistema153_desde_mod3
+  axioms: [propext, Classical.choice, Quot.sound]
+- CuadradosMagicos3x3.Teorema786.necesidad_y_contraste_teorema_786
+  axioms: [propext, Quot.sound]
+- CuadradosMagicos3x3.Teorema786.teorema_786_maestro
+  axioms: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION ARITMETICA INDEPENDIENTE EN SYMPY
+-------------------------------------------------
+- Script: PRUEBAS/verificar_teorema_786_sympy.py
+- Tabla exhaustiva mod 3 de g^2 = F^2 + 16*a^2 (9 soluciones): OK
+- Refinamiento sin hg3 (3∤F => 3|a y 3∤g): OK
+- Testigos (5,3,1) y (3,1,2,c=2): OK
+- Cascada 144 | (g^2-F^2), 306 | (F^2-b^2), 2754 | (KA^2-16*F^2): OK
+- Barrido acotado en Z (84 soluciones exactas con 3∤F): OK
+- Estado final: TEOREMA_786_SYMPY_OK
+
+4. DELIMITACION HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente la obstruccion 3-adica del Teorema #786,
+su refinamiento sin hg3, su generalizacion mod 3 y su cascada completa
+en el Sistema 153 de la Seccion 8.43. No cierra globalmente N3 ni
+resuelve 9/9 para omega(E) >= 4.
+========================================================================

@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Demostraci\'on Completa del Teorema \#786 de MILO:\\
+Obstrucci\'on 3-\'Adica, Refinamiento sin $3 \nmid g$ y Cascada Completa en el Sistema 153\\[0.35em]
+\large Teorema \#786 del \'Indice Maestro de MILO (\texttt{tres\_dvd\_a\_en\_153})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento presenta la demostraci\'on paso a paso, autocontenida y sin omisiones del \textbf{Teorema \#786 del \'Indice Maestro de MILO} (\path{tres_dvd_a_en_153}), perteneciente a la Secci\'on 8.43 del Nivel 3 (\path{FORMAL_N3/Sistema153_8_43.lean}, l\'ineas 135--146), dentro de la investigaci\'on de MILO sobre el cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales a $3E$, entradas distintas y primitividad).
+
+\paragraph{Enunciado completo del Teorema \#786 y de sus motores estructurales.}
+Consid\'erese el sistema acoplado de la Secci\'on 8.43 ($N_* = 25$, $m_G = 153$):
+\begin{equation}\label{eq:demo_sis153}
+  g^2 = F^2 + 16 a^2, \qquad b^2 = F^2 - 34 a^2, \qquad K_A^2 = 16 F^2 + 306 a^2.
+\end{equation}
+Demostramos:
+\begin{enumerate}
+  \item \textbf{Teorema \#786 (\path{tres_dvd_a_en_153}):} si $3 \nmid F$, $3 \nmid g$ y $g^2 = F^2 + 16 a^2$, entonces $3 \mid a$.
+  \item \textbf{Motor 1 (\path{refinamiento_sin_hg3_en_153}):} la sola hip\'otesis $3 \nmid F$ junto con $g^2 = F^2 + 16 a^2$ implica simult\'aneamente $3 \mid a$ y $3 \nmid g$.
+  \item \textbf{Motor 2 (\path{generalizacion_pitagorica_mod3}):} para cualquier entero $c$ con $3 \nmid c$, si $3 \nmid F$, $3 \nmid g$ y $g^2 = F^2 + c a^2$, entonces $3 \mid a$.
+  \item \textbf{Motor 3 (\path{cascada_sistema153_desde_mod3}):} bajo $3 \nmid F$ y \eqref{eq:demo_sis153}, se cumplen simult\'aneamente $3 \mid a$, $3 \nmid g$, $3 \nmid b$, $3 \nmid K_A$, $144 \mid (g^2 - F^2)$, $306 \mid (F^2 - b^2)$ y $2754 \mid (K_A^2 - 16 F^2)$.
+  \item \textbf{Motor 4 (\path{necesidad_y_contraste_teorema_786}):} testigos exactos que establecen la necesidad estricta de $3 \nmid F$ y el contraste con el caso $c \equiv 2 \pmod 3$.
+\end{enumerate}
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+La demostraci\'on certifica de manera incondicional la obstrucci\'on 3-\'adica del Teorema \#786, su refinamiento sin \texttt{hg3}, su generalizaci\'on m\'odulo $3$ y su cascada en el Sistema 153. No implica por s\'i sola el cierre global de $N_3$ ni resuelve el problema $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Cuadrados en $\mathbb{Z}/3\mathbb{Z}$ y tabla completa de $g^2 = F^2 + 16 a^2$}
+
+Sea $\pi : \mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}$ el homomorfismo can\'onico de reducci\'on m\'odulo $3$. Por caracterizaci\'on elemental de divisibilidad en $\mathbb{Z}/3\mathbb{Z}$ (\path{ZMod.intCast_zmod_eq_zero_iff_dvd}):
+\[
+  \pi(x) = 0 \iff 3 \mid x.
+\]
+Evaluando los cuadrados de los tres elementos de $\mathbb{Z}/3\mathbb{Z} = \{0, 1, 2\}$:
+\[
+  0^2 = 0, \qquad 1^2 = 1, \qquad 2^2 = 4 \equiv 1 \pmod 3.
+\]
+En particular:
+\begin{itemize}
+  \item $x^2 \equiv 0 \pmod 3 \iff x \equiv 0 \pmod 3$;
+  \item $x^2 \equiv 1 \pmod 3 \iff x \not\equiv 0 \pmod 3$;
+  \item ning\'un entero cumple $x^2 \equiv 2 \pmod 3$.
+\end{itemize}
+
+Como $16 = 5 \cdot 3 + 1 \equiv 1 \pmod 3$, la congruencia $g^2 \equiv F^2 + 16 a^2 \pmod 3$ se reescribe como $g^2 \equiv F^2 + a^2 \pmod 3$. De las $3^3 = 27$ ternas posibles $(g, F, a) \in (\mathbb{Z}/3\mathbb{Z})^3$, exactamente $9$ satisfacen esta ecuaci\'on:
+
+\begin{center}
+{\small
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$F \bmod 3$ & $a \bmod 3$ & $F^2 + 16 a^2 \bmod 3$ & $g \bmod 3$ posibles & Cumple $3 \nmid F$ \\
+\hline
+0 & 0 & 0 & $\{0\}$ & No \\
+0 & 1 & 1 & $\{1, 2\}$ & No \\
+0 & 2 & 1 & $\{1, 2\}$ & No \\
+1 & 0 & 1 & $\{1, 2\}$ & S\'i ($a \equiv 0,\; g \not\equiv 0$) \\
+1 & 1 & 2 & $\emptyset$ & Imposible \\
+1 & 2 & 2 & $\emptyset$ & Imposible \\
+2 & 0 & 1 & $\{1, 2\}$ & S\'i ($a \equiv 0,\; g \not\equiv 0$) \\
+2 & 1 & 2 & $\emptyset$ & Imposible \\
+2 & 2 & 2 & $\emptyset$ & Imposible \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Paso 2: Demostraci\'on del Teorema \#786 y de su refinamiento sin \texttt{hg3} (Motor 1)}
+
+Supongamos $3 \nmid F$ y $g^2 = F^2 + 16 a^2$ en $\mathbb{Z}$. Aplicando $\pi : \mathbb{Z} \to \mathbb{Z}/3\mathbb{Z}$ obtenemos
+\[
+  \pi(g)^2 = \pi(F)^2 + 16\,\pi(a)^2 \quad \text{en } \mathbb{Z}/3\mathbb{Z}.
+\]
+Por $3 \nmid F$, se tiene $\pi(F) \ne 0$, de modo que $\pi(F)^2 = 1$ en $\mathbb{Z}/3\mathbb{Z}$. Al ser $(16 : \mathbb{Z}/3\mathbb{Z}) = 1$, la ecuaci\'on queda $\pi(g)^2 = 1 + \pi(a)^2$.
+
+\begin{enumerate}
+  \item Si fuese $\pi(a) \ne 0$, entonces $\pi(a)^2 = 1$, luego $\pi(g)^2 = 1 + 1 = 2$ en $\mathbb{Z}/3\mathbb{Z}$, imposible por el Paso 1. Por tanto $\pi(a) = 0$, lo cual equivale exactamente a $3 \mid a$.
+  \item Con $\pi(a) = 0$, sustituimos en la ecuaci\'on reducida: $\pi(g)^2 = 1 + 0 = 1 \ne 0$. Luego $\pi(g) \ne 0$, lo cual equivale exactamente a $3 \nmid g$.
+\end{enumerate}
+
+Esto demuestra \path{refinamiento_sin_hg3_en_153}, y el Teorema \#786 (\path{tres_dvd_a_en_153}) se sigue inmediatamente como caso particular cuando adem\'as se dispone de la hip\'otesis \texttt{hg3} ($3 \nmid g$).
+
+\section{Paso 3: Generalizaci\'on pitag\'orica m\'odulo $3$ (Motor 2)}
+
+Sean $g, F, a, c \in \mathbb{Z}$ con $3 \nmid F$, $3 \nmid g$, $3 \nmid c$ y $g^2 = F^2 + c a^2$. Reduciendo m\'odulo $3$:
+\[
+  \pi(g)^2 = \pi(F)^2 + \pi(c)\,\pi(a)^2.
+\]
+Como $3 \nmid F$ y $3 \nmid g$, ambos cuadrados en $\mathbb{Z}/3\mathbb{Z}$ valen $1$: $\pi(F)^2 = 1$ y $\pi(g)^2 = 1$. Restando $1$ en ambos lados resulta
+\[
+  \pi(c)\,\pi(a)^2 = 0 \quad \text{en } \mathbb{Z}/3\mathbb{Z}.
+\]
+Como $3$ es primo, $\mathbb{Z}/3\mathbb{Z}$ es un cuerpo y $\pi(c) \ne 0$ (por $3 \nmid c$). Por tanto $\pi(a)^2 = 0$, lo cual fuerza $\pi(a) = 0$ y en consecuencia $3 \mid a$. Esto demuestra \path{generalizacion_pitagorica_mod3}.
+
+\section{Paso 4: Cascada 3-\'adica sobre el Sistema 153 acoplado (Motor 3)}
+
+Supongamos $3 \nmid F$ junto con las tres ecuaciones de \eqref{eq:demo_sis153}. Por el Paso 2 tenemos $3 \mid a$ y $3 \nmid g$. Escribimos $a = 3 a_0$ con $a_0 \in \mathbb{Z}$, de donde $a^2 = 9 a_0^2$.
+
+\begin{enumerate}
+  \item \textbf{Divisibilidades cuadr\'aticas exactas:} sustituyendo $a^2 = 9 a_0^2$ en \eqref{eq:demo_sis153}:
+  \begin{align*}
+    g^2 - F^2 &= 16(9 a_0^2) = 144 a_0^2 \implies 144 \mid (g^2 - F^2),\\
+    F^2 - b^2 &= 34(9 a_0^2) = 306 a_0^2 \implies 306 \mid (F^2 - b^2),\\
+    K_A^2 - 16 F^2 &= 306(9 a_0^2) = 2754 a_0^2 \implies 2754 \mid (K_A^2 - 16 F^2).
+  \end{align*}
+
+  \item \textbf{No divisibilidad de $b$ por $3$:} si fuese $3 \mid b$, escribir\'iamos $b = 3 b_0$ y tendr\'iamos
+  \[
+    F^2 = b^2 + 306 a_0^2 = 9 b_0^2 + 306 a_0^2 = 3(3 b_0^2 + 102 a_0^2),
+  \]
+  luego $3 \mid F^2$, de donde $\pi(F)^2 = 0$ en $\mathbb{Z}/3\mathbb{Z}$, lo que obliga a $\pi(F) = 0$ ($3 \mid F$), contradiciendo $3 \nmid F$. As\'i $3 \nmid b$.
+
+  \item \textbf{No divisibilidad de $K_A$ por $3$:} si fuese $3 \mid K_A$, escribir\'iamos $K_A = 3 k_0$ y tendr\'iamos
+  \[
+    16 F^2 = K_A^2 - 2754 a_0^2 = 9 k_0^2 - 2754 a_0^2 = 3(3 k_0^2 - 918 a_0^2),
+  \]
+  luego $3 \mid 16 F^2$, es decir, $16\,\pi(F)^2 = 0$ en $\mathbb{Z}/3\mathbb{Z}$. Como $(16 : \mathbb{Z}/3\mathbb{Z}) = 1 \ne 0$, se deduce $\pi(F) = 0$ ($3 \mid F$), contradicci\'on. As\'i $3 \nmid K_A$.
+\end{enumerate}
+
+\section{Paso 5: Testigos exactos de necesidad, contraste y verificaci\'on en SymPy (Motor 4)}
+
+\begin{enumerate}
+  \item \textbf{Necesidad estricta de $3 \nmid F$:} t\'omese $(g, F, a) = (5, 3, 1)$. Se cumple
+  \[
+    5^2 = 25 = 9 + 16 = 3^2 + 16 \cdot 1^2,
+  \]
+  con $3 \nmid 5$, $3 \mid 3$ y $3 \nmid 1$. Luego sin $3 \nmid F$ la conclusi\'on $3 \mid a$ falla incluso manteniendo $3 \nmid g$.
+
+  \item \textbf{Contraste con $c \equiv 2 \pmod 3$:} t\'omese $(g, F, a, c) = (3, 1, 2, 2)$. Se cumple
+  \[
+    3^2 = 9 = 1 + 8 = 1^2 + 2 \cdot 2^2,
+  \]
+  con $3 \nmid F$ ($3 \nmid 1$), $3 \nmid c$ ($3 \nmid 2$), pero $3 \mid g$ ($3 \mid 3$) y $3 \nmid a$ ($3 \nmid 2$). Esto demuestra que el refinamiento del Paso 2 es espec\'ifico del signo modular $c \equiv 1 \pmod 3$ (como $c = 16$), mientras que para $c \equiv 2 \pmod 3$ la hip\'otesis $3 \nmid g$ del Paso 3 es estrictamente indispensable.
+\end{enumerate}
+
+El script independiente \path{PRUEBAS/verificar_teorema_786_sympy.py} confirm\'o simb\'olica y aritm\'eticamente todos los pasos anteriores, junto con un barrido acotado sobre $F, a \in [-30, 30]$ ($84$ soluciones enteras con $3 \nmid F$, el $100\%$ satisfaciendo $3 \mid a$ y $3 \nmid g$, salida \texttt{TEOREMA\_786\_SYMPY\_OK}).
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete Lake \path{Teorema786Mod3Sistema153} compila en serie (\path{LEAN_NUM_THREADS=1}, \texttt{-j 1}) con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}:
+
+\begin{itemize}
+  \item Extracto puro (\path{Teorema786Mod3Sistema153.lean}): declara \path{tres_dvd_a_en_153} en el m\'odulo del Sistema 153 (\path{Seccion8_43.Sistema153}), con axiomas [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item Archivo \path{Teorema786Mod3Sistema153Verificado.lean}: implementaci\'on completa de los Pasos 1--5 y del Teorema Maestro (\path{CuadradosMagicos3x3.Teorema786.teorema_786_maestro}), cuyas seis declaraciones auditadas con \texttt{\#print axioms} dependen \'unicamente de axiomas est\'andar:
+\end{itemize}
+
+\begin{enumerate}
+  \item \path{tres_dvd_a_en_153}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{refinamiento_sin_hg3_en_153}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{generalizacion_pitagorica_mod3}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{cascada_sistema153_desde_mod3}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+  \item \path{necesidad_y_contraste_teorema_786}: [\path{propext}, \path{Quot.sound}].
+  \item \path{teorema_786_maestro}: [\path{propext}, \path{Classical.choice}, \path{Quot.sound}].
+\end{enumerate}
+
+\paragraph{Cierre de alcance.}
+Queda demostrada y formalmente certificada en Lean 4.36.0 + Mathlib la totalidad del Teorema \#786 de MILO (\path{tres_dvd_a_en_153}), su refinamiento sin $3 \nmid g$, su generalizaci\'on m\'odulo $3$ y su cascada completa en el Sistema 153 de la Secci\'on 8.43. El cierre global de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen fuera del alcance de este teorema individual.
+
+\end{document}

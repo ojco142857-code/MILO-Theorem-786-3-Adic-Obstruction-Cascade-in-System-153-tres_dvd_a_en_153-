@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{Teorema \#786 de MILO: Obstrucci\'on 3-\'Adica, Refinamiento sin Hip\'otesis sobre $g$ y Cascada en el Sistema 153\\[0.35em]
+\large Teorema \#786 del \'Indice Maestro de MILO (\texttt{tres\_dvd\_a\_en\_153})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{19 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dentro del proyecto MILO sobre el problema del cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), presentamos el an\'alisis algebraico completo y la verificaci\'on formal en Lean 4.36.0 + Mathlib del Teorema \#786 del \'Indice Maestro (\path{tres_dvd_a_en_153}), perteneciente a la Secci\'on 8.43 del Nivel 3 (\path{FORMAL_N3/Sistema153_8_43.lean}, l\'ineas 135--146). Sobre el sistema diof\'antico acoplado del Sistema 153 ($g^2 = F^2 + 16 a^2$, $b^2 = F^2 - 34 a^2$, $K_A^2 = 16 F^2 + 306 a^2$), demostramos que la sola condici\'on $3 \nmid F$ refina el enunciado original al forzar simult\'aneamente $3 \mid a$ y $3 \nmid g$ sin necesidad de asumir $3 \nmid g$. Asimismo, generalizamos la obstrucci\'on a toda ecuaci\'on $g^2 = F^2 + c a^2$ con $3 \nmid c$, derivamos la cascada 3-\'adica completa ($3 \nmid b$, $3 \nmid K_A$, $144 \mid g^2 - F^2$, $306 \mid F^2 - b^2$ y $2754 \mid K_A^2 - 16 F^2$) y exhibimos testigos enteros exactos que delimitan la necesidad estricta de cada hip\'otesis. Ambos m\'odulos Lean 4 compilan en serie con \texttt{0 sorry}, sin \texttt{native\_decide} y \'unicamente axiomas est\'andar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico $3\times 3$ de cuadrados, Nivel 3 ($N_3$), Secci\'on 8.43, Sistema 153, obstrucci\'on m\'odulo 3, cascada 3-\'adica, verificaci\'on formal, Lean 4.36.0, MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El sistema de investigaci\'on MILO aborda el problema del cuadrado m\'agico $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$), distintos dos a dos, primitivos y con las ocho sumas m\'agicas iguales a $3E$. Con los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) cerrados, la Secci\'on 8.43 del Nivel 3 ($N_3$, $\omega(E) = 3$) analiza el bloque $N_* = 25$, $m_G = 153$, que conduce al sistema acoplado de tres ecuaciones cuadr\'aticas en enteros $(g, b, K_A, F, a)$:
+\begin{equation}\label{eq:sis153}
+  g^2 = F^2 + 16 a^2, \qquad b^2 = F^2 - 34 a^2, \qquad K_A^2 = 16 F^2 + 306 a^2.
+\end{equation}
+Para acotar y eventualmente cerrar este sistema, \path{FORMAL_N3/Sistema153_8_43.lean} establece una cadena de obstrucciones locales ($8 \mid a$, $4 \mid K_A$, $3 \mid a$, $5 \mid a$, $7 \mid a$) que preceden al descenso de Fermat sobre la cu\'artica asociada. El \textbf{Teorema \#786} (\path{tres_dvd_a_en_153}) constituye la obstrucci\'on 3-\'adica de esa cadena.
+
+\paragraph{Enunciado formal del Teorema \#786 y refinamiento estructural.}
+Para cualesquiera $g, F, a \in \mathbb{Z}$, si $3 \nmid F$, $3 \nmid g$ y $g^2 = F^2 + 16 a^2$, entonces $3 \mid a$.
+
+En el m\'odulo verificado \path{Teorema786Mod3Sistema153Verificado.lean} extendemos el extracto puro con cuatro motores estructurales:
+\begin{itemize}
+  \item \textbf{Motor 1} (\path{refinamiento_sin_hg3_en_153}): demuestra que $3 \nmid g$ es redundante en la ecuaci\'on $g^2 = F^2 + 16 a^2$, pues $3 \nmid F$ basta por s\'i sola para forzar $3 \mid a \land 3 \nmid g$.
+  \item \textbf{Motor 2} (\path{generalizacion_pitagorica_mod3}): generaliza el criterio a $g^2 = F^2 + c a^2$ para todo $c \in \mathbb{Z}$ con $3 \nmid c$.
+  \item \textbf{Motor 3} (\path{cascada_sistema153_desde_mod3}): propaga $3 \mid a$ a las tres ecuaciones de \eqref{eq:sis153}, obteniendo $3 \nmid b$, $3 \nmid K_A$ y divisibilidades exactas por $144$, $306$ y $2754$.
+  \item \textbf{Motor 4} (\path{necesidad_y_contraste_teorema_786}): prueba mediante testigos exactos la necesidad estricta de $3 \nmid F$ y el contraste con el caso $c \equiv 2 \pmod 3$.
+\end{itemize}
+
+\paragraph{Delimitaci\'on honesta del alcance.}
+Este paquete certifica de forma incondicional la obstrucci\'on 3-\'adica del Teorema \#786, su refinamiento sin \texttt{hg3} y su cascada aritm\'etica en el Sistema 153 de la Secci\'on 8.43. No cierra por s\'i solo la totalidad de $N_3$ ni resuelve el problema abierto $9/9$ estrictamente positivo para centros con $\omega(E) \ge 4$.
+
+\section{Refinamiento sin hip\'otesis sobre $g$ y generalizaci\'on m\'odulo $3$}
+
+En el cuerpo finito $\mathbb{Z}/3\mathbb{Z}$, el conjunto de cuadrados es $\{0, 1\}$, verific\'andose $x^2 \equiv 0 \pmod 3 \iff 3 \mid x$ y $x^2 \equiv 1 \pmod 3 \iff 3 \nmid x$.
+
+\paragraph{Proposici\'on 1 (Motor 1 — Refinamiento exacto).}
+Sean $g, F, a \in \mathbb{Z}$ tales que $3 \nmid F$ y $g^2 = F^2 + 16 a^2$. Entonces simult\'aneamente $3 \mid a$ y $3 \nmid g$.
+
+\noindent\textbf{Derivaci\'on.}
+Como $16 = 5 \cdot 3 + 1 \equiv 1 \pmod 3$ y $3 \nmid F$ implica $F^2 \equiv 1 \pmod 3$, la ecuaci\'on reducida m\'odulo $3$ adopta la forma
+\[
+  g^2 \equiv 1 + a^2 \pmod 3.
+\]
+Si fuese $3 \nmid a$, entonces $a^2 \equiv 1 \pmod 3$, lo cual obligar\'ia a $g^2 \equiv 2 \pmod 3$, imposible porque $2$ no es residuo cuadr\'atico m\'odulo $3$. Por tanto $a^2 \equiv 0 \pmod 3$, es decir, $3 \mid a$. Sustituyendo de nuevo resulta $g^2 \equiv 1 + 0 = 1 \pmod 3$, de donde $3 \nmid g$ queda forzado autom\'aticamente.
+
+\paragraph{Proposici\'on 2 (Motor 2 — Generalizaci\'on a coeficientes $3 \nmid c$).}
+Para cualquier $c \in \mathbb{Z}$ con $3 \nmid c$, si $3 \nmid F$, $3 \nmid g$ y $g^2 = F^2 + c a^2$, entonces $3 \mid a$. En efecto, $c a^2 = g^2 - F^2 \equiv 1 - 1 = 0 \pmod 3$; como $3$ es primo y $3 \nmid c$, necesariamente $3 \mid a^2$ y luego $3 \mid a$.
+
+\section{Cascada 3-\'adica en el Sistema 153 y testigos de necesidad}
+
+Cuando $3 \nmid F$ y $(g, b, K_A, F, a)$ satisface \eqref{eq:sis153}, la Proposici\'on 1 escribe $a = 3 a_0$ con $a_0 \in \mathbb{Z}$, disparando la cascada del Motor 3 (\path{cascada_sistema153_desde_mod3}):
+\begin{align*}
+  g^2 - F^2 &= 16(3 a_0)^2 = 144 a_0^2 \implies 144 \mid (g^2 - F^2),\\
+  F^2 - b^2 &= 34(3 a_0)^2 = 306 a_0^2 \implies 306 \mid (F^2 - b^2),\\
+  K_A^2 - 16 F^2 &= 306(3 a_0)^2 = 2754 a_0^2 \implies 2754 \mid (K_A^2 - 16 F^2).
+\end{align*}
+Adem\'as, reduciendo $b^2 = F^2 - 306 a_0^2$ y $K_A^2 = 16 F^2 + 2754 a_0^2$ m\'odulo $3$ se tiene $b^2 \equiv F^2 \equiv 1 \pmod 3$ y $K_A^2 \equiv 16 F^2 \equiv 1 \pmod 3$, por lo que $3 \nmid b$ y $3 \nmid K_A$ son tambi\'en consecuencias autom\'aticas.
+
+\paragraph{Necesidad estricta y contraste de hip\'otesis (Motor 4).}
+\begin{center}
+{\small
+\begin{tabular}{|p{2.6cm}|p{2.9cm}|p{5.2cm}|}
+\hline
+\textbf{Caso analizado} & \textbf{Testigo exacto} & \textbf{Conclusi\'on verificada} \\
+\hline
+Omitir $3 \nmid F$ ($c = 16$) & $(g, F, a) = (5, 3, 1)$ & Cumple $5^2 = 3^2 + 16\cdot 1^2$ y $3 \nmid 5$, pero $3 \mid F$ y $3 \nmid a$. \\
+\hline
+Omitir $3 \nmid g$ ($c = 2 \equiv 2$) & $(g, F, a) = (3, 1, 2)$ & Cumple $3^2 = 1^2 + 2\cdot 2^2$ y $3 \nmid 1$, pero $3 \mid g$ y $3 \nmid a$. \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+El script independiente \path{PRUEBAS/verificar_teorema_786_sympy.py} verific\'o la tabla completa de las $9$ soluciones m\'odulo $3$ de $g^2 = F^2 + 16 a^2$, ambos testigos, la cascada simb\'olica y un barrido exacto en $\mathbb{Z}$ ($84$ soluciones enteras con $3 \nmid F$, todas con $3 \mid a$ y $3 \nmid g$, salida \texttt{TEOREMA\_786\_SYMPY\_OK}).
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La compilaci\'on en serie (\path{LEAN_NUM_THREADS=1}, \texttt{lake env lean -j 1}) del extracto puro \path{Teorema786Mod3Sistema153.lean} y del m\'odulo verificado \path{Teorema786Mod3Sistema153Verificado.lean} finaliz\'o con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, \texttt{0 sorry}, \texttt{0 sorryAx}, sin \path{native_decide} y \path{LEAN_ACTIVOS: 0}:
+
+\begin{center}
+{\small
+\begin{tabular}{|p{4.0cm}|p{3.6cm}|p{3.1cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico} & \textbf{Axiomas} \\
+\hline
+\path{tres_dvd_a_en_153} & Extracto puro del Teorema \#786 ($3 \mid a$) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{refinamiento_sin_hg3_en_153} & Motor 1: $3 \nmid F \implies 3 \mid a \land 3 \nmid g$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{generalizacion_pitagorica_mod3} & Motor 2: generalizaci\'on a $g^2 = F^2 + c a^2$ ($3 \nmid c$) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{cascada_sistema153_desde_mod3} & Motor 3: cascada $144, 306, 2754$ y $3 \nmid b, K_A$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\path{necesidad_y_contraste_teorema_786} & Motor 4: testigos $(5, 3, 1)$ y $(3, 1, 2, c=2)$ & \path{propext}, \path{Quot.sound} \\
+\hline
+\path{teorema_786_maestro} & Integraci\'on completa del Teorema \#786 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{milo_153}
+G. A. Rojas Avil\'es, \emph{Secci\'on 8.43: Sistema 153 y obstrucciones locales (\texttt{tres\_dvd\_a\_en\_153})}, m\'odulo interno \path{FORMAL_N3/Sistema153_8_43.lean}, l\'ineas 135--146, Proyecto MILO, Honda, Tolima, Colombia.
+
+\bibitem{milo_indice786}
+G. A. Rojas Avil\'es, \emph{\'Indice Maestro de Teoremas de MILO}, entrada \#786 (Secci\'on 8.43), \path{INDICE_TEOREMAS_MILO.md} y \path{PRUEBAS/indice_teoremas_milo.json}, Proyecto MILO.
+
+\bibitem{milo_demo786}
+G. A. Rojas Avil\'es, \emph{Demostraci\'on Completa del Teorema \#786 de MILO: Obstrucci\'on 3-\'Adica en el Sistema 153}, documento adjunto \path{Demostracion_Completa_Teorema_786.pdf}, Proyecto MILO, 19 de diciembre de 2026.
+
+\bibitem{milo_sympy786}
+G. A. Rojas Avil\'es, \emph{Verificaci\'on simb\'olica y aritm\'etica exacta del Teorema \#786}, script interno \path{PRUEBAS/verificar_teorema_786_sympy.py}, Proyecto MILO, 19 de diciembre de 2026.
+\end{thebibliography}
+
+\end{document}

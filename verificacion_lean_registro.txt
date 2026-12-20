@@ -1,0 +1,22 @@
+﻿=== VERIFICACION LEAN 4.36.0 + MATHLIB (SERIE, LEAN_NUM_THREADS=1, -j 1) ===
+FECHA_LOCAL_HONDA: 2026-12-19 19:38:25
+ARCHIVO_1: Teorema786Mod3Sistema153.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.tres_dvd_a_en_153' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+ARCHIVO_2: Teorema786Mod3Sistema153Verificado.lean
+'CuadradosMagicos3x3.Teorema786.tres_dvd_a_en_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema786.refinamiento_sin_hg3_en_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CuadradosMagicos3x3.Teorema786.generalizacion_pitagorica_mod3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema786.cascada_sistema153_desde_mod3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Teorema786.necesidad_y_contraste_teorema_786' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Teorema786.teorema_786_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0
